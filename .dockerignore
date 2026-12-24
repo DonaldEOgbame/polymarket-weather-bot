@@ -25,8 +25,10 @@ data
 # Secrets — never bake into the image; use `fly secrets`
 .env
 
-# Tests aren't needed at runtime
-tests
+# Not needed at runtime
+test_bot.py
+backtest.py
+history
 
 # Editor / OS noise
 .vscode

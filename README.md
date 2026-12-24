@@ -1,177 +1,43 @@
 # stormedge
 
-Automated weather market trading bot for [Polymarket](https://polymarket.com), with a live web dashboard. Scans every active weather market, computes edge using a multi-model meteorological ensemble, and sizes positions via fractional Kelly. Runs in paper mode by default.
+A small Polymarket weather bot: one Python file, one web page, one JSON file.
 
----
+## Strategy
 
-## Screenshots
+Buy **NO** on a temperature bucket when:
 
-### Login
+1. the average of four weather models misses the bucket by at least **3°F**, and
+2. NO costs **50¢ to 80¢**, with a tight spread.
 
-![stormedge login screen](docs/assets/screenshots/login.png)
+Then hold until the market settles. The stake is fixed, with one trade per city per day, for days that haven't started yet.
 
-### Dashboard Overview
+It stops buying once it is down `MAX_LOSS`. To carry on, raise that number.
 
-![stormedge dashboard overview](docs/assets/screenshots/dashboard-overview.png)
+## Does it work?
 
-### Activity, Performance, and Model Confidence
+Run `python backtest.py` to replay the rule over the old bot's 59 trades from July 2026.
+It looks good, but that is **not proof**: the sample is tiny, the rule was chosen after seeing it,
+it covers one summer month, and few of the trades used real money. Run it on paper first.
 
-![stormedge activity and performance dashboard](docs/assets/screenshots/dashboard-activity.png)
-
-## Demo Video
-
-<video controls width="100%">
-  <source src="docs/assets/videos/dashboard-walkthrough.mp4" type="video/mp4">
-  <source src="docs/assets/videos/dashboard-walkthrough.webm" type="video/webm">
-</video>
-
-[Download MP4](docs/assets/videos/dashboard-walkthrough.mp4) · [Download WebM](docs/assets/videos/dashboard-walkthrough.webm)
-
----
-
-## How it works
-
-1. **Discover** — Fetches all active weather events from Polymarket's Gamma API (tag `weather`, resolving within 72h)
-2. **Score** — Ranks candidates by liquidity + price uncertainty; caps at 150 markets per scan to avoid API throttling
-3. **Forecast** — Pulls temperature forecasts from [Open-Meteo](https://open-meteo.com) for up to 4 models per city (ECMWF IFS, GFS 0.25°, ICON Global, JMA GSM / GEM Global for Asia-Pacific)
-4. **Edge** — Fits a normal distribution over the ensemble, computes bucket probabilities, diffs against market-implied odds
-5. **Gate** — Requires ≥ 75% of ensemble WEIGHT in agreement and weighted spread sd < 1.05°F before placing a trade
-6. **Size** — Fractional Kelly (capped at 8%), hard max $2.00 per position, max 30% total exposure
-7. **Monitor** — Checks open positions every 5 minutes; exits on stop-loss (15%) or edge decay
-
----
-
-## Project structure
-
-```
-stormedge/
-├── app.py              # Flask dashboard server + bot thread launcher (single entry point)
-├── main.py             # Standalone bot runner (no dashboard)
-├── config.py           # All env-var configuration with defaults
-├── scanner.py          # Market discovery, filtering, opportunity building
-├── strategy.py         # Edge calculation, Kelly sizing, signal logging
-├── executor.py         # Trade execution (paper + live), position monitoring
-├── weather.py          # Open-Meteo API, ensemble weighting, bucket probability
-├── db.py               # SQLite schema, query helpers
-├── alerts.py           # Trade entry/exit notifications
-├── utils.py            # HTTP session, datetime parsing
-│
-├── web/
-│   ├── login.html      # Login page
-│   ├── dashboard.html  # Dashboard CSS shell
-│   ├── dashboard.jsx   # React SPA (compiled by Babel in-browser)
-│   └── globe.js        # Interactive orthographic globe (canvas)
-│
-├── tests/
-│   ├── test_scanner.py
-│   ├── test_strategy.py
-│   └── test_weather.py
-│
-├── data/
-│   └── bot.db          # SQLite database (auto-created)
-│
-├── .env.example        # All supported config keys with defaults
-├── requirements.txt
-├── Dockerfile
-└── fly.toml            # Fly.io deployment config
-```
-
----
-
-## Quick start
-
-**Requirements:** Python 3.10+
+## Run it
 
 ```bash
-git clone https://github.com/your-username/polymarket-weather-bot
-cd polymarket-weather-bot
-
-python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-
-cp .env.example .env
-# Edit .env — at minimum set DASHBOARD_PASSWORD
-
-python app.py
-# Dashboard → http://localhost:7777
 ```
-
-Default login: `donaldemmaogbame@gmail.com` / `stormedge` (set via `DASHBOARD_EMAIL` / `DASHBOARD_PASSWORD` in `.env`)
-
----
-
-## Configuration
-
-All settings are environment variables. Copy `.env.example` to `.env` and adjust.
-
-| Variable | Default | Description |
-|---|---|---|
-| `PAPER_MODE` | `true` | Simulate trades without placing real orders |
-| `STARTING_BANKROLL` | `20.0` | Initial bankroll in USDC |
-| `DASHBOARD_PASSWORD` | `stormedge` | Dashboard login password |
-| `DASHBOARD_EMAIL` | `donaldemmaogbame@gmail.com` | Dashboard login email |
-| `EDGE_THRESHOLD` | `0.08` | Minimum edge (8%) required to enter a trade |
-| `MIN_MODEL_AGREEMENT` | `0.75` | Minimum fraction of ensemble **weight** within 2°F of the raw consensus |
-| `MAX_MODEL_SPREAD_STD` | `1.05` | Maximum weighted spread **standard deviation** in °F before skipping (was `MAX_MODEL_SPREAD`=2.7 in max-min units) |
-| `KELLY_CAP` | `0.08` | Maximum Kelly fraction (8%) |
-| `HARD_MAX_POSITION_SIZE` | `2.0` | Hard dollar cap per position |
-| `MAX_CONCURRENT_POSITIONS` | `3` | Maximum open positions at once |
-| `STOP_LOSS_PCT` | `0.15` | Exit if position drops 15% (checked after 30-min hold) |
-| `EXIT_EDGE_FLOOR` | `0.05` | Exit if edge decays below 5% |
-| `SCAN_INTERVAL_MINUTES` | `10` | How often to scan for new markets |
-| `MONITOR_INTERVAL_MINUTES` | `5` | How often to check open positions |
-| `MIN_VOLUME` | `500` | Minimum market liquidity in USDC |
-| `MAX_HOURS_TO_RESOLUTION` | `72` | Only trade markets resolving within this window |
-
-Live trading additionally requires:
-
-```
-POLYMARKET_PK=0x...
-CLOB_API_KEY=...
-CLOB_SECRET=...
-CLOB_PASS_PHRASE=...
-```
-
----
-
-## Running modes
-
-| Command | What it does |
-|---|---|
-| `python app.py` | Bot + dashboard together on port 7777 |
-| `python main.py` | Bot only, no dashboard |
-| `pytest` | Run test suite |
-
----
-
-## Deploy to Fly.io
 
 ```bash
-fly launch --no-deploy
-fly volumes create bot_data --size 1
-fly secrets set PAPER_MODE=false POLYMARKET_PK=0x... CLOB_API_KEY=... CLOB_SECRET=... CLOB_PASS_PHRASE=...
-fly deploy
+DASHBOARD_PASSWORD=pick-one python bot.py
 ```
 
-The `fly.toml` mounts a persistent volume at `/data` for the SQLite database. Region defaults to `lhr` (London) — change in `fly.toml` to suit your latency needs.
+Open http://localhost:7777. Any username works. Settings are listed in `.env.example`; set them as
+environment variables (the file itself is not loaded).
 
----
+Tests: `pip install pytest`, then `pytest`.
 
-## Dashboard
+## Going live
 
-The dashboard is a single-page React app (no build step — Babel runs in-browser) served by Flask. It polls `/api/data` every 30 seconds.
+Set `PAPER_MODE=false`, `POLYMARKET_PK`, and for a Polymarket website account `POLYMARKET_SIG_TYPE`
+and `POLYMARKET_FUNDER`. It starts buying on the next check. Paper and live results are kept apart.
 
-**Panels:**
-- **Globe** — Interactive 3D globe showing monitored cities; drag to rotate
-- **Portfolio** — Bankroll, daily P&L, open position count, mode
-- **Open positions** — Live entries with edge, size, hold time
-- **Equity curve** — Bankroll over time
-- **Performance** — Win rate, avg edge, avg hold time, Sharpe (last 30d)
-- **Recent trades** — Last 10 closed trades with P&L
-- **Model confidence** — Ensemble weights ranked by signal contribution
-
----
-
-## License
-
-MIT
+- The bot never sells. If you sell a position yourself, it will still record it as held to settlement.
+- It doesn't redeem winnings. If cash doesn't come back after a win, claim it on Polymarket.

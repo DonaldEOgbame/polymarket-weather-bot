@@ -1,0 +1,60 @@
+t_id,era,city,date,question,is_high,lo,hi,side,size,fill,won
+1,paper,Tel Aviv,2026-07-06,Will the highest temperature in Tel Aviv be 31°C on July 6?,1,87.4,88.2,NO,1.6,0.58,1.0
+2,paper,Chicago,2026-07-05,Will the highest temperature in Chicago be between 74-75°F on July 5?,1,74.0,75.0,NO,1.6,0.74,1.0
+3,paper,Chicago,2026-07-05,Will the highest temperature in Chicago be between 76-77°F on July 5?,1,76.0,77.0,NO,1.5999999999999996,0.68,0.0
+4,paper,Tel Aviv,2026-07-07,Will the highest temperature in Tel Aviv be 30°C on July 7?,1,85.6,86.4,NO,1.5985061494435613,0.55,1.0
+5,paper,Dallas,2026-07-06,Will the highest temperature in Dallas be 93°F or below on July 6?,1,,93.0,NO,1.6380665609049538,0.74,1.0
+6,paper,Dallas,2026-07-06,Will the highest temperature in Dallas be between 94-95°F on July 6?,1,94.0,95.0,NO,1.6380665609049538,0.68,1.0
+8,paper,London,2026-07-08,Will the lowest temperature in London be 26°C on July 8?,0,78.4,79.2,NO,1.6379326248743857,0.57,1.0
+9,paper,London,2026-07-08,Will the lowest temperature in London be 25°C on July 8?,0,76.6,77.4,NO,1.6379326248743855,0.57,1.0
+10,paper,New York,2026-07-07,Will the lowest temperature in New York City be between 64-65°F on July 7?,0,64.0,65.0,NO,1.9444256206364987,0.62,1.0
+11,paper,London,2026-07-08,Will the lowest temperature in London be 19°C on July 8?,0,65.8,66.6,NO,1.944425620636499,0.57,1.0
+12,paper,Miami,2026-07-08,Will the lowest temperature in Miami be between 80-81°F on July 8?,0,80.0,81.0,NO,1.8321808291319368,0.56,1.0
+14,paper,Guangzhou,2026-07-09,Will the highest temperature in Guangzhou be 34°C or higher on July 9?,1,92.8,,NO,1.9304050836217275,0.67,1.0
+25,paper,Tokyo,2026-07-13,Will the lowest temperature in Tokyo be 21°C on July 13?,0,69.4,70.2,NO,2.0,0.68,1.0
+26,paper,Tokyo,2026-07-14,Will the lowest temperature in Tokyo be 22°C on July 14?,0,71.2,72.0,NO,2.0,0.66,1.0
+27,paper,Seoul,2026-07-14,Will the lowest temperature in Seoul be 20°C or below on July 14?,0,,66.6,NO,2.0,0.82,1.0
+28,paper,Madrid,2026-07-13,Will the highest temperature in Madrid be 32°C or below on July 13?,1,,88.2,NO,2.0,0.89,1.0
+29,paper,Seoul,2026-07-15,Will the highest temperature in Seoul be 24°C on July 15?,1,74.8,75.6,NO,2.0,0.56,1.0
+30,paper,Tokyo,2026-07-15,Will the lowest temperature in Tokyo be 23°C on July 15?,0,73.0,73.8,NO,2.0,0.67,1.0
+31,paper,Guangzhou,2026-07-14,Will the highest temperature in Guangzhou be 34°C or higher on July 14?,1,92.8,,NO,2.0,0.88,0.0
+32,paper,Munich,2026-07-15,Will the highest temperature in Munich be 29°C or higher on July 15?,1,83.8,,NO,2.0,0.86,1.0
+33,paper,London,2026-07-16,Will the lowest temperature in London be 13°C on July 16?,0,55.0,55.8,NO,2.0,0.67,1.0
+34,paper,Seoul,2026-07-16,Will the highest temperature in Seoul be 31°C or higher on July 16?,1,87.4,,NO,2.0,0.83,1.0
+35,paper,Paris,2026-07-15,Will the highest temperature in Paris be 30°C or below on July 15?,1,,84.6,NO,2.0,0.87,1.0
+36,paper,Tokyo,2026-07-17,Will the lowest temperature in Tokyo be 30°C on July 17?,0,85.6,86.4,NO,2.0,0.66,1.0
+37,paper,Tokyo,2026-07-17,Will the lowest temperature in Tokyo be 22°C on July 17?,0,71.2,72.0,NO,2.0,0.71,1.0
+38,paper,Seoul,2026-07-17,Will the highest temperature in Seoul be 32°C or higher on July 17?,1,89.2,,NO,2.0,0.85,1.0
+39,paper,Tokyo,2026-07-18,Will the lowest temperature in Tokyo be 22°C on July 18?,0,71.2,72.0,NO,2.0,0.67,1.0
+40,paper,Tokyo,2026-07-18,Will the lowest temperature in Tokyo be 21°C on July 18?,0,69.4,70.2,NO,2.0,0.67,1.0
+41,paper,London,2026-07-18,Will the lowest temperature in London be 12°C on July 18?,0,53.2,54.0,NO,2.0,0.66,1.0
+42,paper,Taipei,2026-07-18,Will the highest temperature in Taipei be 38°C or higher on July 18?,1,100.0,,NO,2.0,0.84,1.0
+43,paper,Hong Kong,2026-07-17,Will the highest temperature in Hong Kong be 28°C on July 17?,1,82.0,82.8,NO,2.0,0.72,1.0
+44,paper,Hong Kong,2026-07-17,Will the highest temperature in Hong Kong be 27°C on July 17?,1,80.2,81.0,NO,2.0,0.77,1.0
+45,paper,Munich,2026-07-19,Will the highest temperature in Munich be 19°C or below on July 19?,1,,64.8,NO,2.0,0.87,1.0
+46,paper,New York,2026-07-18,Will the highest temperature in New York City be 77°F or below on July 18?,1,,77.0,NO,2.0,0.82,1.0
+47,paper,Miami,2026-07-18,Will the lowest temperature in Miami be between 78-79°F on July 18?,0,78.0,79.0,NO,2.0,0.59,1.0
+48,paper,Lucknow,2026-07-18,Will the highest temperature in Lucknow be 35°C or higher on July 18?,1,94.6,,NO,2.0,0.86,1.0
+49,live,Wuhan,2026-07-20,Will the highest temperature in Wuhan be 34°C or higher on July 20?,1,92.8,,NO,2.0,0.41,1.0
+50,live,Miami,2026-07-20,Will the lowest temperature in Miami be between 80-81°F on July 20?,0,80.0,81.0,NO,2.0,0.54,1.0
+51,live,London,2026-07-20,Will the highest temperature in London be 23°C on July 20?,1,73.0,73.8,NO,2.0,0.7,1.0
+52,live,Taipei,2026-07-23,Will the highest temperature in Taipei be 36°C on July 23?,1,96.4,97.2,NO,2.0,0.64,1.0
+53,live,Guangzhou,2026-07-23,Will the highest temperature in Guangzhou be 36°C on July 23?,1,96.4,97.2,NO,2.0,0.6,0.0
+54,live,Guangzhou,2026-07-24,Will the highest temperature in Guangzhou be 38°C or higher on July 24?,1,100.0,,NO,2.0,0.854,1.0
+55,live,Guangzhou,2026-07-24,Will the highest temperature in Guangzhou be 37°C on July 24?,1,98.2,99.0,NO,2.0,0.59,1.0
+56,live,Taipei,2026-07-25,Will the highest temperature in Taipei be 37°C or higher on July 25?,1,98.2,,NO,2.0,0.8,1.0
+57,live,Chongqing,2026-07-25,Will the highest temperature in Chongqing be 40°C on July 25?,1,103.6,104.4,NO,2.0,0.56,1.0
+58,live,Seoul,2026-07-25,Will the highest temperature in Seoul be 32°C or higher on July 25?,1,89.2,,NO,2.0,0.858,1.0
+59,live,Hong Kong,2026-07-26,Will the lowest temperature in Hong Kong be 25°C on July 26?,0,76.6,77.4,NO,2.0,0.6,1.0
+60,live,Tel Aviv,2026-07-27,Will the highest temperature in Tel Aviv be 32°C on July 27?,1,89.2,90.0,NO,2.0,0.43,0.0
+61,live,New York,2026-07-26,Will the highest temperature in New York City be between 82-83°F on July 26?,1,82.0,83.0,NO,2.0,0.6,0.0
+62,live,Sao Paulo,2026-07-26,Will the highest temperature in Sao Paulo be 26°C or higher on July 26?,1,78.4,,NO,2.0,0.73,1.0
+63,live,Hong Kong,2026-07-26,Will the lowest temperature in Hong Kong be 24°C on July 26?,0,74.8,75.6,NO,2.0,0.66,0.0
+64,live,Shenzhen,2026-07-27,Will the highest temperature in Shenzhen be 27°C or below on July 27?,1,,81.0,NO,2.0,0.86,1.0
+65,live,Shenzhen,2026-07-27,Will the highest temperature in Shenzhen be 28°C on July 27?,1,82.0,82.8,NO,2.0,0.69,1.0
+66,live,Hong Kong,2026-07-27,Will the highest temperature in Hong Kong be 28°C on July 27?,1,82.0,82.8,NO,2.0,0.68,0.0
+67,live,Seoul,2026-07-28,Will the lowest temperature in Seoul be 25°C on July 28?,0,76.6,77.4,NO,2.0,0.56,1.0
+68,live,Houston,2026-07-28,Will the highest temperature in Houston be between 94-95°F on July 28?,1,94.0,95.0,NO,2.0,0.56,0.0
+69,live,Chengdu,2026-07-29,Will the highest temperature in Chengdu be 34°C or higher on July 29?,1,92.8,,NO,2.0,0.82,0.0
+70,live,Sao Paulo,2026-07-29,Will the highest temperature in Sao Paulo be 28°C on July 29?,1,82.0,82.8,NO,2.0,0.86,1.0
+71,live,Sao Paulo,2026-07-29,Will the highest temperature in Sao Paulo be 25°C or below on July 29?,1,,77.4,NO,2.0,0.826,1.0

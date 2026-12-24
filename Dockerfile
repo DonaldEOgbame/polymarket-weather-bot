@@ -1,13 +1,6 @@
 FROM python:3.11-slim
-ENV TZ="UTC"
-
 WORKDIR /app
-
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-
-COPY . .
-
-EXPOSE 8080
-
-CMD ["python", "app.py"]
+COPY bot.py index.html favicon.svg ./
+CMD ["python", "-u", "bot.py"]
