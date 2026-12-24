@@ -1,81 +1,154 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1433">
 <title>stormedge</title>
 <link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
 <style>
-  :root { color-scheme: light dark;
-    --bg: light-dark(#fafaf8, #111214); --text: light-dark(#1b1b1a, #ececea);
-    --dim: light-dark(#6a6a66, #9a9a96); --line: light-dark(#e2e2dd, #2a2b2e);
-    --up: light-dark(#17723f, #5fc98c); --down: light-dark(#b3341f, #f08a76); }
-  * { box-sizing: border-box; }
-  body { margin: 0 auto; max-width: 640px; padding: 28px 20px 60px; background: var(--bg);
-    color: var(--text); font: 15px/1.5 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
-  .row { display: flex; justify-content: space-between; gap: 16px; }
-  h2 { font-size: 17px; margin: 40px 0 8px; }
-  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 20px; margin: 0; }
-  dt { color: var(--dim); font-size: 13px; }
-  dd { margin: 0; font-size: 26px; font-weight: 600; line-height: 1.25; }
-  .dim { color: var(--dim); } .up { color: var(--up); } .down { color: var(--down); }
-  p { margin: 4px 0; }
-  .row { padding: 12px 0; border-top: 1px solid var(--line); align-items: flex-start; }
-  .row div:last-child { text-align: right; white-space: nowrap; }
-  .row small { display: block; color: var(--dim); font-size: 13px; }
-  #alert { margin-bottom: 24px; padding: 10px 14px; border: 1px solid currentColor; border-radius: 8px;
-    color: var(--down); overflow-wrap: anywhere; }
+  :root { color-scheme: dark; --bg: #0b1433; --panel: #131e45; --line: #26335f; --ink: #f2f5ff;
+    --dim: #a3aed0; --up: #5fd6c4; --down: #ff8a70; --cold: #3b4fd8; --mild: #4fc1c6; --warm: #f7e463; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); overflow-x: clip;
+    font: 16px/1.45 "Red Hat Text", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  main, .hero > div { max-width: 1080px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left)); }
+  h2 { font: 800 22px/1.2 "Red Hat Display", system-ui, sans-serif; margin: 0 0 14px; }
+  p, dl, dd, ul { margin: 0; padding: 0; }
+  small, dt { font-size: 14px; color: var(--dim); }
+  .up { color: var(--up); } .down { color: var(--down); }
+
+  #alert { background: var(--down); color: #2b0c05; font-weight: 500; padding: 12px 20px;
+    text-align: center; overflow-wrap: anywhere; }
+  .hero { position: relative; padding-top: 36px; }
+  #profit { margin-left: -.05em; font: 800 clamp(56px, 13vw, 104px)/1 "Red Hat Display", system-ui, sans-serif;
+    letter-spacing: -.03em; margin-top: 4px; }
+  #curve { display: block; width: 100%; height: 130px; margin-top: 8px; }
+  #curve:empty { height: 28px; }
+
+  #metrics { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px 24px;
+    border-top: 1px solid var(--line); padding: 20px 0 0; }
+  #metrics dd { font: 600 25px/1.25 "Red Hat Display", system-ui, sans-serif; }
+
+  .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding: 48px 0 72px; align-items: start; }
+  .bet { background: var(--panel); border-radius: 14px; padding: 16px 18px 14px; margin-bottom: 12px; }
+  .top { display: flex; justify-content: space-between; gap: 16px; }
+  .top b { font-weight: 600; } .top small { display: block; }
+  .top > :last-child { text-align: right; white-space: nowrap; }
+  .strip { position: relative; height: 10px; margin: 20px 0 8px; border-radius: 5px;
+    background: linear-gradient(90deg, var(--cold), var(--mild) 55%, var(--warm)); }
+  .zone { position: absolute; top: -5px; bottom: -5px; background: var(--down); border-radius: 4px;
+    box-shadow: 0 0 0 3px var(--panel); }
+  .dot { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px; border-radius: 50%;
+    background: var(--ink); box-shadow: 0 0 0 4px var(--panel); }
+  .key { position: relative; height: 20px; font-size: 14px; }
+  .key span { position: absolute; white-space: nowrap; }
+
+  .past .top { padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .past > :first-child { padding-top: 0; }
+  .empty { color: var(--dim); }
+  @media (max-width: 760px) {
+    .hero { padding-top: 24px; }
+    #metrics { grid-template-columns: repeat(6, 1fr); }
+    #metrics div { grid-column: span 2; } #metrics div:nth-child(n+4) { grid-column: span 3; }
+    #metrics dd { font-size: 22px; }
+    .lists { grid-template-columns: 1fr; gap: 40px; padding: 36px 0 56px; }
+  }
 </style>
 <div id="alert" role="status" hidden></div>
-<dl id="metrics"></dl>
-<h2>Open</h2><div id="open"></div>
-<h2>History</h2><div id="history"></div>
+<header class="hero">
+  <div><p id="label"><small>Loading…</small></p><p id="profit">&nbsp;</p></div>
+  <svg id="curve" aria-hidden="true"></svg>
+</header>
+<main>
+  <dl id="metrics"></dl>
+  <div class="lists">
+    <section><h2>Open</h2><div id="open"></div></section>
+    <section><h2>History</h2><div id="history" class="past"></div></section>
+  </div>
+</main>
 <script>
 const $ = id => document.getElementById(id);
 const usd = (n, sign) => (n < 0 ? '−' : sign && n > 0 ? '+' : '') + '$' + Math.abs(n).toFixed(2);
 const tone = n => n > 0 ? 'up' : n < 0 ? 'down' : '';
+const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
+const fill = (id, rows, empty) => $(id).replaceChildren(...(rows.length ? rows : [el('p', 'empty', empty)]));
+const day = iso => new Date(iso + 'T12:00').toLocaleDateString([], {month: 'short', day: 'numeric'});
+const cents = p => Math.round(p * 100) + '¢';
 
-function el(tag, text, cls) {
-  const e = document.createElement(tag);
-  e.textContent = text; if (cls) e.className = cls;
-  return e;
+// "Will the highest temperature in Paris be 31°C on July 6?" -> place "Paris high", range "31°C"
+function read(t) {
+  const m = t.question.match(/(highest|lowest) temperature in (.+?) be (?:between )?(.+) on /) || [, '', t.question, ''];
+  return {place: m[2] + (m[1] === 'highest' ? ' high' : m[1] ? ' low' : ''), range: m[3].replace(/(\d)°[CF] and /, '$1–'), celsius: /°C/.test(m[3])};
 }
-function row(title, sub, value, note, cls) {
-  const r = el('div', '', 'row'), a = el('div', title), b = el('div', value, cls);
-  a.append(el('small', sub)); b.append(el('small', note));
-  r.append(a, b); return r;
+function head(t, value, note, cls) {
+  const r = read(t);
+  return el('div', 'top',
+    el('div', '', el('b', '', r.place), el('small', '', `${t.side} on ${r.range} at ${cents(t.price)}, ${day(t.date)}`)),
+    el('div', '', el('b', cls, value), el('small', '', note)));
 }
-const list = (id, rows, empty) => $(id).replaceChildren(...(rows.length ? rows : [el('p', empty, 'dim')]));
-const short = q => q.replace(/^Will the /, '').replace(/ temperature in (.+?) be /, ' in $1: ').replace(/\?$/, '').replace(/^./, c => c.toUpperCase());
-
-function alertUser(text) { $('alert').textContent = text; $('alert').hidden = !text; }
+function place(node, pct) {            // keep labels inside the strip at both ends
+  if (pct > 60) node.style.right = 100 - pct + '%'; else node.style.left = pct + '%';
+  return node;
+}
+function bet(t) {
+  const now = t.price_now == null ? null : t.price_now * t.shares - t.cost;
+  const card = el('article', 'bet', now == null ? head(t, usd(t.cost), 'staked', '') : head(t, usd(now, true), `on ${usd(t.cost)}`, tone(now)));
+  if (t.lo == null && t.hi == null) return card;
+  const lo = t.lo ?? t.hi - 6, hi = t.hi ?? t.lo + 6;
+  const a = Math.min(lo, t.forecast) - 3, b = Math.max(hi, t.forecast) + 3, at = f => 100 * (f - a) / (b - a);
+  const zone = el('i', 'zone'), dot = el('i', 'dot'), strip = el('div', 'strip', zone, dot);
+  zone.style.left = (t.lo == null ? 0 : at(lo)) + '%'; zone.style.right = (t.hi == null ? 0 : 100 - at(hi)) + '%';
+  dot.style.left = at(t.forecast) + '%';
+  const deg = read(t).celsius ? ((t.forecast - 32) / 1.8).toFixed(1) + '°C' : t.forecast.toFixed(1) + '°F';
+  const colder = t.forecast < lo;
+  const zoneAt = colder ? (t.hi == null ? 100 : at(hi)) : (t.lo == null ? 0 : at(lo));
+  card.append(strip, el('div', 'key', place(el('span', '', `Forecast ${deg}`), at(t.forecast) > 60 ? Math.min(100, at(t.forecast) + 3) : Math.max(0, at(t.forecast) - 3)),
+    place(el('span', 'down', 'Loses here'), zoneAt)));
+  return card;
+}
+function curve(trades) {               // running profit, oldest to newest, edge to edge
+  const svg = $('curve'), w = svg.clientWidth, h = 130;
+  svg.replaceChildren();
+  if (trades.length < 2) return;
+  let sum = 0; const ys = [0, ...trades.map(t => sum += t.pnl).values()];
+  const top = Math.max(...ys), low = Math.min(...ys), y = v => 12 + (h - 24) * (top - v) / (top - low || 1);
+  const pts = ys.map((v, i) => `${(w * i / (ys.length - 1)).toFixed(1)},${y(v).toFixed(1)}`).join(' L');
+  const color = sum < 0 ? 'var(--down)' : 'var(--up)';
+  const path = (d, set) => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', d); for (const k in set) p.setAttribute(k, set[k]); svg.append(p); };
+  path(`M${pts} L${w},${h} L0,${h}Z`, {fill: color, 'fill-opacity': .14});
+  path(`M0,${y(0)} H${w}`, {stroke: 'var(--line)', 'stroke-dasharray': '3 5'});
+  path(`M${pts}`, {fill: 'none', stroke: color, 'stroke-width': 2.5, 'stroke-linejoin': 'round'});
+}
+let past = [];
 function show(s) {
   const late = s.checked && Date.now() - new Date(s.checked) > (s.every * 2 + 5) * 60000;
-  alertUser([...s.alerts, late ? 'The bot has stopped checking markets.' : ''].filter(Boolean).join(' '));
-  const pnls = s.history.map(t => t.pnl), wins = pnls.filter(p => p > 0), losses = pnls.filter(p => p <= 0);
+  warn([...s.alerts, late ? 'The bot has stopped checking markets.' : ''].filter(Boolean).join(' '));
+  $('label').replaceChildren(el('small', '', s.mode === 'live' ? 'Live profit' : 'Paper profit'));
+  $('profit').textContent = usd(s.pnl, true); $('profit').className = tone(s.pnl);
+  past = s.history.slice().reverse(); curve(past);
+  const pnls = past.map(t => t.pnl), wins = pnls.filter(p => p > 0), losses = pnls.filter(p => p <= 0);
   const avg = a => a.length ? usd(a.reduce((x, y) => x + y) / a.length, true) : '–';
   $('metrics').replaceChildren(...[
-    [s.mode === 'live' ? 'Live profit' : 'Paper profit', usd(s.pnl, true), tone(s.pnl)],
     ['Win rate', s.settled ? Math.round(100 * s.wins / s.settled) + '%' : '–'],
-    ['Return', s.roi == null ? '–' : (s.roi > 0 ? '+' : s.roi < 0 ? '−' : '') + Math.abs(100 * s.roi).toFixed(0) + '%', tone(s.roi)],
-    ['Average win', avg(wins), tone(wins.length)],
-    ['Average loss', avg(losses), tone(-losses.length)],
+    ['Average win', avg(wins), 'up'], ['Average loss', avg(losses), 'down'],
+    ['Return', s.roi == null ? '–' : (s.roi > 0 ? '+' : s.roi < 0 ? '−' : '') + Math.abs(100 * s.roi).toFixed(0) + '%'],
     ['Cash', s.cash == null ? '–' : usd(s.cash)],
-  ].map(([k, v, c]) => { const d = el('div', ''); d.append(el('dt', k), el('dd', v, c)); return d; }));
-  list('open', s.open.map(t => {
-    const now = t.price_now == null ? null : t.price_now * t.shares - t.cost;
-    return row(short(t.question), `NO at ${Math.round(t.price * 100)}¢, forecast ${t.forecast}°F, ${t.gap}°F clear`,
-      now == null ? usd(t.cost) : usd(now, true), now == null ? 'staked' : `on ${usd(t.cost)}`, tone(now));
-  }), 'Nothing open.');
-  list('history', s.history.map(t => row(short(t.question), `NO at ${Math.round(t.price * 100)}¢`,
-    usd(t.pnl, true), t.result === 'NO' ? 'won' : 'lost', tone(t.pnl))), 'Nothing settled yet.');
+  ].map(([k, v, c]) => el('div', '', el('dt', '', k), el('dd', v === '–' ? '' : c, v))));
+  fill('open', s.open.map(bet), 'No open bets. The bot buys when a market fits the rule.');
+  fill('history', s.history.map(t => head(t, usd(t.pnl, true), t.pnl > 0 ? 'won' : 'lost', tone(t.pnl))), 'Settled bets will show up here.');
 }
+function warn(text) { $('alert').textContent = text; $('alert').hidden = !text; }
 async function load() {
   try {
     const r = await fetch('/api');
     if (!r.ok) throw 0;
     show(await r.json());
-  } catch { alertUser("Can't reach the bot. Numbers may be out of date."); }
+  } catch { warn("Can't reach the bot. Numbers may be out of date."); }
 }
+addEventListener('resize', () => curve(past));
 load(); setInterval(() => document.hidden || load(), 60000);
 </script>
 </html>

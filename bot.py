@@ -444,7 +444,8 @@ class Bot:
         with self.lock:
             self.state["trades"].append({
                 "mode": MODE, "id": m["id"], "token": m["token"], "question": m["question"],
-                "date": m["date"], "forecast": m["forecast"], "gap": m["gap"],
+                "date": m["date"], "side": "NO", "lo": m["lo"], "hi": m["hi"],
+                "forecast": m["forecast"], "gap": m["gap"],
                 "price": round(price, 4), "shares": round(shares, 4),
                 "cost": round(spent + fee(price, shares), 4), "price_now": None,
                 "opened": datetime.now(timezone.utc).isoformat(), "result": None, "pnl": None})
