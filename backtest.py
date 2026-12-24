@@ -20,8 +20,10 @@ def report(label, trades):
     n = len(trades)
     wins = sum(won for won, _ in trades)
     # Per $1 staked: a win pays 1/price - 1, a loss costs 1, both pay the fee.
-    total = sum((1 / p - 1 if won else -1) - FEE_RATE * (1 - p) for won, p in trades)
-    print(f"{label:28s} {n:3d} trades  {wins / n:4.0%} won  {total / n:+.0%} per $1 staked")
+    pnl = [(1 / p - 1 if won else -1) - FEE_RATE * (1 - p) for won, p in trades]
+    up, down = [x for x in pnl if x > 0], [x for x in pnl if x <= 0]
+    print(f"{label:28s} {n:3d} trades  {wins / n:4.0%} won  {sum(pnl) / n:+.0%} per $1 staked  "
+          f"average win {sum(up) / max(len(up), 1):+.2f}, loss {sum(down) / max(len(down), 1):+.2f}")
 
 
 if __name__ == "__main__":

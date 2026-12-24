@@ -51,10 +51,14 @@ function alertUser(text) { $('alert').textContent = text; $('alert').hidden = !t
 function show(s) {
   const late = s.checked && Date.now() - new Date(s.checked) > (s.every * 2 + 5) * 60000;
   alertUser([...s.alerts, late ? 'The bot has stopped checking markets.' : ''].filter(Boolean).join(' '));
+  const pnls = s.history.map(t => t.pnl), wins = pnls.filter(p => p > 0), losses = pnls.filter(p => p <= 0);
+  const avg = a => a.length ? usd(a.reduce((x, y) => x + y) / a.length, true) : '–';
   $('metrics').replaceChildren(...[
     [s.mode === 'live' ? 'Live profit' : 'Paper profit', usd(s.pnl, true), tone(s.pnl)],
     ['Win rate', s.settled ? Math.round(100 * s.wins / s.settled) + '%' : '–'],
     ['Return', s.roi == null ? '–' : (s.roi > 0 ? '+' : s.roi < 0 ? '−' : '') + Math.abs(100 * s.roi).toFixed(0) + '%', tone(s.roi)],
+    ['Average win', avg(wins), tone(wins.length)],
+    ['Average loss', avg(losses), tone(-losses.length)],
     ['Cash', s.cash == null ? '–' : usd(s.cash)],
   ].map(([k, v, c]) => { const d = el('div', ''); d.append(el('dt', k), el('dd', v, c)); return d; }));
   list('open', s.open.map(t => {
